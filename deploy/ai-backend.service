@@ -1,0 +1,22 @@
+[Unit]
+Description=WhatsApp AI Bot – Python Backend (Flask + AI)
+After=network.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/home/botuser/whatsappchatbot/backend
+ExecStart=/home/botuser/whatsappchatbot/venv/bin/python app.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-backend
+Environment=PYTHONUNBUFFERED=1
+
+# Resource limits – the AI model uses ~400 MB
+MemoryMax=800M
+CPUQuota=80%
+
+[Install]
+WantedBy=multi-user.target
